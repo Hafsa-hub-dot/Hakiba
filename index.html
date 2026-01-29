@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>المكتبة الرمضانية الرقمية | فكرة وإعداد المعلمة حفصة طيبي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#071a12;
+    --bg2:#0f2b1e;
+    --card: rgba(255,255,255,0.07);
+    --card2: rgba(0,0,0,0.35);
+    --gold:#ffd36a;
+    --gold2:#f0c24b;
+    --text:#ffffff;
+    --muted: rgba(255,255,255,0.78);
+    --line: rgba(255,255,255,0.14);
+    --ok: #49d17a;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    height:100vh;
+    overflow:hidden; /* بدون سكرول */
+    font-family: "Tajawal", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 600px at 20% 10%, rgba(255,211,106,0.10), transparent 60%),
+      radial-gradient(900px 500px at 80% 20%, rgba(240,194,75,0.10), transparent 55%),
+      radial-gradient(1200px 900px at 50% 120%, rgba(73,209,122,0.10), transparent 60%),
+      linear-gradient(135deg, var(--bg1), var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+  }
+
+  .app{
+    width:min(1200px, 98vw);
+    height:min(720px, 96vh);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.14));
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 26px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+    padding:18px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* زخارف رمضانية بسيطة */
+  .lantern{
+    position:absolute;
+    top:-10px;
+    left:30px;
+    width:160px;
+    height:160px;
+    opacity:0.25;
+    filter: blur(0px);
+    pointer-events:none;
+  }
+  .lantern.right{
+    left:auto; right:30px;
+    transform: scaleX(-1);
+    opacity:0.18;
+  }
+
+  header{
+    height:110px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,211,106,0.12), rgba(255,255,255,0.04));
+    border: 1px solid rgba(255,255,255,0.10);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 18px;
+    gap:14px;
+  }
+
+  .title{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .title h1{
+    margin:0;
+    font-family:"Amiri", serif;
+    font-size:32px;
+    color: var(--gold);
+    letter-spacing:0.3px;
+  }
+  .title .sub{
+    font-size:15px;
+    color: var(--muted);
+  }
+
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    justify-content:flex-end;
+  }
+
+  .pill{
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width: 260px;
+  }
+
+  .pill .label{
+    color: var(--muted);
+    font-size:14px;
+    white-space:nowrap;
+  }
+
+  .btn{
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    padding:10px 12px;
+    border-radius: 14px;
+    cursor:pointer;
+    font-size:14px;
+    transition: transform 0.08s ease, background 0.2s ease;
+    user-select:none;
+  }
+  .btn:active{ transform: scale(0.98); }
+  .btn:hover{ background: rgba(255,255,255,0.10); }
+
+  .dayBox{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    white-space:nowrap;
+  }
+  .dayNum{
+    font-family:"Amiri", serif;
+    font-size:22px;
+    color: var(--gold);
+    min-width:44px;
+    text-align:center;
+  }
+
+  main{
+    height: calc(100% - 110px - 14px);
+    margin-top:14px;
+    display:grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-rows: 1fr 1fr;
+    gap:14px;
+  }
+
+  .card{
+    background: var(--card2);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding:16px 16px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .cardHeader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom:10px;
+  }
+
+  .cardHeader h2{
+    margin:0;
+    font-size:18px;
+    color: var(--gold2);
+    letter-spacing:0.2px;
+  }
+
+  .badge{
+    font-size:13px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding:7px 10px;
+    border-radius: 999px;
+  }
+
+  .content{
+    flex:1;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .qText{
+    font-family:"Amiri", serif;
+    font-size:22px;
+    line-height:1.9;
+    color:#fff;
+  }
+
+  .pText{
+    font-size:16px;
+    line-height:1.9;
+    color: var(--muted);
+  }
+
+  .small{
+    font-size:14px;
+    color: rgba(255,255,255,0.70);
+    line-height:1.8;
+  }
+
+  .twoCols{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:10px;
+    height:100%;
+  }
+
+  .box{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius:18px;
+    padding:12px;
+    overflow:hidden;
+  }
+
+  .box h3{
+    margin:0 0 8px 0;
+    font-size:15px;
+    color: var(--gold);
+  }
+
+  .checklist{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:9px 10px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.18);
+    border:1px solid rgba(255,255,255,0.10);
+  }
+
+  input[type="checkbox"]{
+    width:18px; height:18px;
+    margin-top:2px;
+    accent-color: var(--ok);
+    cursor:pointer;
+  }
+
+  .item span{
+    font-size:14px;
+    color: var(--muted);
+    line-height:1.65;
+  }
+
+  footer{
+    margin-top:10px;
+    text-align:center;
+    color: rgba(255,255,255,0.70);
+    font-size:13px;
+  }
+
+  @media (max-width: 980px){
+    .app{ height: min(920px, 96vh); }
+    main{ grid-template-columns: 1fr; grid-template-rows: 1fr 1fr 1fr 1fr; height: calc(100% - 110px - 14px); }
+    .pill{ min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Lantern SVGs -->
+  <svg class="lantern" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffd36a" stop-opacity="0.8"/>
+        <stop offset="1" stop-color="#49d17a" stop-opacity="0.5"/>
+      </linearGradient>
+    </defs>
+    <path d="M100 10c10 0 18 8 18 18s-8 18-18 18-18-8-18-18S90 10 100 10z" fill="url(#g1)"/>
+    <path d="M70 55h60l10 20-10 85H70L60 75l10-20z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+    <path d="M78 80h44" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 105h44" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 130h44" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M100 0v14" stroke="rgba(255,255,255,0.25)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 160v30" stroke="rgba(255,255,255,0.20)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="100" cy="192" r="6" fill="rgba(255,211,106,0.35)"/>
+  </svg>
+
+  <svg class="lantern right" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="g2" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffd36a" stop-opacity="0.7"/>
+        <stop offset="1" stop-color="#f0c24b" stop-opacity="0.45"/>
+      </linearGradient>
+    </defs>
+    <path d="M100 10c10 0 18 8 18 18s-8 18-18 18-18-8-18-18S90 10 100 10z" fill="url(#g2)"/>
+    <path d="M70 55h60l10 20-10 85H70L60 75l10-20z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+    <path d="M78 80h44" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 105h44" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 130h44" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M100 0v14" stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 160v30" stroke="rgba(255,255,255,0.18)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="100" cy="192" r="6" fill="rgba(255,211,106,0.30)"/>
+  </svg>
+
+  <header>
+    <div class="title">
+      <h1>المكتبة الرمضانية الرقمية</h1>
+      <div class="sub">قرآن مفسّر، أحاديث صحيحة، برنامج ختم، برنامج صلوات، حسنة وحكمة يومية</div>
+    </div>
+
+    <div class="controls">
+      <div class="pill">
+        <div class="label">يوم رمضان</div>
+        <div class="dayBox">
+          <button class="btn" id="decDay">-</button>
+          <div class="dayNum" id="dayNum">1</div>
+          <button class="btn" id="incDay">+</button>
+        </div>
+        <button class="btn" id="todayAuto">تلقائي</button>
+      </div>
+
+      <button class="btn" id="resetChecks">تصفير المتابعة</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- القرآن -->
+    <section class="card" id="cardQuran">
+      <div class="cardHeader">
+        <h2>القرآن الكريم مع تفسير مبسّط</h2>
+        <div class="badge" id="qBadge">آية اليوم</div>
+      </div>
+      <div class="content">
+        <div class="qText" id="verseText"></div>
+        <div class="pText" id="verseTafsir"></div>
+        <div class="small" id="verseRef"></div>
+      </div>
+    </section>
+
+    <!-- الحديث -->
+    <section class="card" id="cardHadith">
+      <div class="cardHeader">
+        <h2>حديث شريف صحيح</h2>
+        <div class="badge" id="hBadge">البخاري ومسلم</div>
+      </div>
+      <div class="content">
+        <div class="qText" id="hadithText" style="font-size:20px;"></div>
+        <div class="small" id="hadithSource"></div>
+      </div>
+    </section>
+
+    <!-- برنامج ختم + صلوات -->
+    <section class="card" id="cardPrograms">
+      <div class="cardHeader">
+        <h2>برنامج اليوم</h2>
+        <div class="badge" id="pBadge">متابعة يومية</div>
+      </div>
+
+      <div class="content twoCols">
+        <div class="box">
+          <h3>برنامج ختم القرآن اليومي</h3>
+          <div class="small" id="khatmIntro"></div>
+          <div class="checklist" id="khatmList"></div>
+        </div>
+
+        <div class="box">
+          <h3>برنامج الصلوات</h3>
+          <div class="small">تابع أداء الفروض وما يتبعها</div>
+          <div class="checklist" id="prayerList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حسنة وحكمة -->
+    <section class="card" id="cardGood">
+      <div class="cardHeader">
+        <h2>حسنة اليوم وحكمة اليوم</h2>
+        <div class="badge" id="gBadge">تجديد يومي</div>
+      </div>
+      <div class="content">
+        <div class="box" style="margin-bottom:10px;">
+          <h3>حسنة اليوم</h3>
+          <div class="pText" id="hasanahText"></div>
+        </div>
+        <div class="box">
+          <h3>حكمة اليوم</h3>
+          <div class="pText" id="hikmahText"></div>
+        </div>
+        <footer>فكرة وإعداد: المعلمة حفصة طيبي</footer>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ========= بيانات ثابتة 30 يوم ========= */
+
+/* 30 آية قصيرة مع تفسير مبسط (بكلماتنا) + المرجع */
+const QURAN = [
+  { v:"﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾", t:"يبشّر الله بأن الفرج ملازم للشدة، فلا يطول الضيق على المؤمن.", r:"الشرح: سورة الشرح" },
+  { v:"﴿ فَاذْكُرُونِي أَذْكُرْكُمْ ﴾", t:"من داوم على ذكر الله نال معيته وتوفيقه وعونه.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾", t:"طلب الزيادة من العلم دليل تواضع وحرص على الهدى.", r:"الشرح: سورة طه" },
+  { v:"﴿ وَأَحْسِنُوا إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ ﴾", t:"الإحسان سبب لمحبة الله، ويشمل الإتقان والخلق الحسن.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾", t:"معية الله للصابرين تعني النصرة والتأييد والطمأنينة.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ وَاللَّهُ خَيْرُ الرَّازِقِينَ ﴾", t:"الرزق بيد الله، فيطمئن القلب ويترك التعلق بالخلق.", r:"الشرح: سورة الجمعة" },
+  { v:"﴿ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ﴾", t:"كل نجاح لا يتم إلا بتوفيق الله، مع بذل السبب والاجتهاد.", r:"الشرح: سورة هود" },
+  { v:"﴿ وَاعْفُوا وَاصْفَحُوا ﴾", t:"العفو والصفح يطهران القلب ويقويان العلاقات.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ ﴾", t:"باب التوبة مفتوح، ورحمة الله أوسع من الذنب لمن رجع.", r:"الشرح: تكرر في مواضع كثيرة" },
+  { v:"﴿ فَإِنَّ الذِّكْرَى تَنفَعُ الْمُؤْمِنِينَ ﴾", t:"التذكير بالخير يوقظ القلب ويزيد الإيمان.", r:"الشرح: سورة الذاريات" },
+  { v:"﴿ وَقُولُوا لِلنَّاسِ حُسْنًا ﴾", t:"الكلمة الطيبة عبادة، وتبني بيئة احترام وأمان.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ ﴾", t:"لا يليق بالمؤمن القنوط، ففرج الله قريب.", r:"الشرح: سورة يوسف" },
+  { v:"﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى ﴾", t:"التعاون في الخير يقوي المجتمع ويرفع الأجر.", r:"الشرح: سورة المائدة" },
+  { v:"﴿ إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ ﴾", t:"المداومة على التوبة سبب لمحبة الله ورفعة العبد.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ فَتَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ ﴾", t:"تأمل الخلق يزيد التعظيم والشكر لله.", r:"الشرح: سورة المؤمنون" },
+  { v:"﴿ وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ ﴾", t:"رحمة الله شاملة، فيحسن الظن به مع العمل.", r:"الشرح: سورة الأعراف" },
+  { v:"﴿ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ ﴾", t:"الميزان الحقيقي هو التقوى، لا المال ولا النسب.", r:"الشرح: سورة الحجرات" },
+  { v:"﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ﴾", t:"التقوى تفتح أبواب الحلول وتيسير الأمور.", r:"الشرح: سورة الطلاق" },
+  { v:"﴿ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ﴾", t:"التوكل الحقيقي يجمع الثقة بالله مع الأخذ بالأسباب.", r:"الشرح: سورة الطلاق" },
+  { v:"﴿ وَبِالْوَالِدَيْنِ إِحْسَانًا ﴾", t:"بر الوالدين من أعظم القربات وأوسع أبواب الخير.", r:"الشرح: سورة الإسراء" },
+  { v:"﴿ وَأَقِيمُوا الصَّلَاةَ ﴾", t:"الصلاة عماد اليوم، تحفظ القلب وتضبط السلوك.", r:"الشرح: تكرر في مواضع كثيرة" },
+  { v:"﴿ إِنَّ الصَّلَاةَ تَنْهَى عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ﴾", t:"الصلاة الصحيحة تهذب النفس وتمنع الانحراف.", r:"الشرح: سورة العنكبوت" },
+  { v:"﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾", t:"الشكر سبب لدوام النعم وزيادتها.", r:"الشرح: سورة إبراهيم" },
+  { v:"﴿ وَأَنفِقُوا خَيْرًا لِّأَنفُسِكُمْ ﴾", t:"الإنفاق يعود نفعه على صاحبه دنيا وآخرة.", r:"الشرح: سورة البقرة" },
+  { v:"﴿ وَالْكَاظِمِينَ الْغَيْظَ ﴾", t:"قوة النفس تظهر في ضبط الغضب لا في إطلاقه.", r:"الشرح: سورة آل عمران" },
+  { v:"﴿ وَيُؤْثِرُونَ عَلَى أَنفُسِهِمْ ﴾", t:"الإيثار خلق عظيم يرفع صاحبه عند الله.", r:"الشرح: سورة الحشر" },
+  { v:"﴿ إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ ﴾", t:"كل إحسان محفوظ عند الله ولو خفي على الناس.", r:"الشرح: سورة التوبة" },
+  { v:"﴿ فَاسْتَقِمْ كَمَا أُمِرْتَ ﴾", t:"الاستقامة ثبات على الحق رغم تغير الظروف.", r:"الشرح: سورة هود" },
+  { v:"﴿ وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ ﴾", t:"الإتقان والمسؤولية تُراقَب من الله قبل الناس.", r:"الشرح: سورة التوبة" },
+  { v:"﴿ وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ﴾", t:"أقوى ما يعين على الشدائد: صبر جميل وصلاة خاشعة.", r:"الشرح: سورة البقرة" },
+];
+
+/* 30 حديثًا صحيحًا (البخاري/مسلم فقط) */
+const HADITH = [
+  { h:"«إنما الأعمال بالنيات»", s:"متفق عليه: البخاري ومسلم" },
+  { h:"«من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه»", s:"متفق عليه" },
+  { h:"«من قام رمضان إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه»", s:"متفق عليه" },
+  { h:"«الدين النصيحة»", s:"رواه مسلم" },
+  { h:"«يسروا ولا تعسروا وبشروا ولا تنفروا»", s:"متفق عليه" },
+  { h:"«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»", s:"متفق عليه" },
+  { h:"«أحب الأعمال إلى الله أدومها وإن قل»", s:"متفق عليه" },
+  { h:"«من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت»", s:"متفق عليه" },
+  { h:"«تبسمك في وجه أخيك صدقة»", s:"رواه مسلم" },
+  { h:"«من دل على خير فله مثل أجر فاعله»", s:"رواه مسلم" },
+  { h:"«اتق الله حيثما كنت»", s:"رواه مسلم" },
+  { h:"«لا تغضب»", s:"رواه البخاري" },
+  { h:"«إن الله رفيق يحب الرفق»", s:"متفق عليه" },
+  { h:"«ارحموا من في الأرض يرحمكم من في السماء»", s:"رواه مسلم" },
+  { h:"«من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة من كرب يوم القيامة»", s:"رواه مسلم" },
+  { h:"«من سلك طريقًا يلتمس فيه علمًا سهل الله له به طريقًا إلى الجنة»", s:"رواه مسلم" },
+  { h:"«إن الله كتب الإحسان على كل شيء»", s:"رواه مسلم" },
+  { h:"«ما نقصت صدقة من مال»", s:"رواه مسلم" },
+  { h:"«الكلمة الطيبة صدقة»", s:"متفق عليه" },
+  { h:"«والله في عون العبد ما كان العبد في عون أخيه»", s:"رواه مسلم" },
+  { h:"«لا تحاسدوا ولا تباغضوا… وكونوا عباد الله إخوانًا»", s:"متفق عليه" },
+  { h:"«من كان في حاجة أخيه كان الله في حاجته»", s:"متفق عليه" },
+  { h:"«إذا مات ابن آدم انقطع عمله إلا من ثلاث…»", s:"رواه مسلم" },
+  { h:"«إياكم والظن فإن الظن أكذب الحديث»", s:"متفق عليه" },
+  { h:"«من توضأ نحو وضوئي هذا ثم صلى ركعتين لا يحدث فيهما نفسه غفر له»", s:"متفق عليه" },
+  { h:"«إن الله لا ينظر إلى صوركم وأموالكم ولكن ينظر إلى قلوبكم وأعمالكم»", s:"رواه مسلم" },
+  { h:"«المسلم من سلم المسلمون من لسانه ويده»", s:"متفق عليه" },
+  { h:"«من غشنا فليس منا»", s:"رواه مسلم" },
+  { h:"«اليد العليا خير من اليد السفلى»", s:"متفق عليه" },
+  { h:"«خيركم من تعلم القرآن وعلمه»", s:"رواه البخاري" },
+];
+
+/* 30 حسنة + 30 حكمة */
+const HASANAH = [
+  "صلة رحم ولو برسالة لطيفة.", "إفطار صائم ولو بتمرة أو ماء.", "صدقة سر ولو قليلة.", "ذكر الله مائة مرة في اليوم.",
+  "الاستغفار في أوقات الفراغ.", "بر الوالدين بكلمة طيبة.", "إماطة أذى عن الطريق.", "مساعدة محتاج أو زميل.",
+  "قراءة صفحة تفسير مبسط.", "صلاة الضحى ركعتين.", "سنة الوضوء والمحافظة عليها.", "نشر كلمة خير لا جدال فيها.",
+  "الدعاء لغيرك بظهر الغيب.", "إصلاح ذات البين.", "كف الأذى عن الناس.", "زيارة مريض أو الاطمئنان عليه.",
+  "تعليم شخص آية أو دعاء.", "إطعام طير أو قطة.", "إهداء مصحف أو كتاب نافع.", "تفقد جار أو قريـب.",
+  "قيام الليل ولو بركعتين.", "قراءة سورة الملك قبل النوم.", "الحرص على الصف الأول.", "الجلوس بعد الفجر للذكر.",
+  "الابتسامة في وجه الناس.", "حفظ آية جديدة.", "الإحسان في العمل بإتقان.", "الصدق ولو على النفس.",
+  "التسامح مع من أخطأ عليك.", "الدعاء عند الإفطار بإخلاص."
+];
+
+const HIKMAH = [
+  "من أصلح سريرته أصلح الله علانيته.",
+  "النجاة تبدأ من ترك الذنب الصغير قبل الكبير.",
+  "القلب إذا امتلأ بالذكر ضاقت عليه الهموم.",
+  "ثباتك على عادة خير صغيرة أقوى من اندفاع عابر.",
+  "الرفق يفتح الأبواب التي يغلقها العنف.",
+  "لا تؤجل التوبة، فالعمر لا يُؤجَّل.",
+  "العطاء يزيدك غنى ولو قل المال.",
+  "أحسن الظن بالله تسكن روحك.",
+  "كلمة طيبة قد تغيّر يوم إنسان.",
+  "الاستقامة ليست كمالًا بل صدق اتجاه.",
+  "لا تقارن بدايتك بنهاية غيرك.",
+  "القرب من الله يُرى في أخلاقك قبل كلامك.",
+  "من شكر القليل رُزق الكثير.",
+  "النية الصالحة تصنع من العادة عبادة.",
+  "اغفر لتعيش خفيف القلب.",
+  "الصلاة استراحة الروح لا عبئًا عليها.",
+  "العلم نور، وطلبه عبادة.",
+  "الوقت أغلى ما تملك، فاحفظه.",
+  "الهدوء قوة، والجدال خسارة.",
+  "أصلح قلبك يصلح طريقك.",
+  "الحياة قصيرة، فلا تُثقلها بالحقد.",
+  "الخطأ مدرسة إن صاحبه رجوع.",
+  "لا تتكبر على أحد، فالفضل بيد الله.",
+  "اجعل لك وردًا ثابتًا من القرآن.",
+  "الخير عادة تُغرس وتُسقى.",
+  "اقطع أسباب المعصية ولا تساومها.",
+  "تذكّر الآخرة تهون عليك الدنيا.",
+  "الصدق راحة وإن كان ثمنه صعبًا.",
+  "التدرج يصنع إنجازًا ثابتًا.",
+  "من أحب لقاء الله أحب الله لقاءه."
+];
+
+/* برنامج ختم يومي (جزء يوميًا) مقسم على الصلوات */
+const KHATM_SPLIT = [
+  "بعد الفجر: ربع جزء",
+  "بعد الظهر: ربع جزء",
+  "بعد العصر: ربع جزء",
+  "بعد المغرب: ربع جزء",
+  "بعد العشاء أو التراويح: مراجعة سريعة لما قرأت"
+];
+
+/* برنامج الصلوات */
+const PRAYERS = [
+  "الفجر",
+  "الظهر",
+  "العصر",
+  "المغرب",
+  "العشاء",
+  "الوتر"
+];
+
+/* ========= منطق اختيار يوم رمضان ========= */
+
+/* اختر يوم تلقائيًا: (تاريخ اليوم % 30) + 1 */
+function autoDay(){
+  const d = new Date();
+  return (d.getDate() % 30) + 1;
+}
+
+function clampDay(n){
+  if(n < 1) return 1;
+  if(n > 30) return 30;
+  return n;
+}
+
+/* حفظ يوم رمضان المختار */
+const DAY_KEY = "ramadan_day_selected_v1";
+const AUTO_KEY = "ramadan_day_auto_v1";
+
+function getDay(){
+  const isAuto = localStorage.getItem(AUTO_KEY);
+  if(isAuto === null || isAuto === "1"){
+    return autoDay();
+  }
+  const saved = parseInt(localStorage.getItem(DAY_KEY) || "1", 10);
+  return clampDay(saved);
+}
+
+function setManualDay(n){
+  localStorage.setItem(AUTO_KEY, "0");
+  localStorage.setItem(DAY_KEY, String(clampDay(n)));
+}
+
+function setAutoMode(){
+  localStorage.setItem(AUTO_KEY, "1");
+}
+
+/* ========= المتابعة (Checkboxes) لكل يوم ========= */
+function keyForDay(day){ return `ramadan_checks_day_${day}_v1`; }
+
+function loadChecks(day){
+  try{
+    const raw = localStorage.getItem(keyForDay(day));
+    if(!raw) return {};
+    return JSON.parse(raw);
+  }catch(e){
+    return {};
+  }
+}
+
+function saveChecks(day, obj){
+  localStorage.setItem(keyForDay(day), JSON.stringify(obj));
+}
+
+/* ========= عرض المحتوى ========= */
+function render(day){
+  document.getElementById("dayNum").textContent = day;
+
+  const idx = day - 1;
+
+  const q = QURAN[idx];
+  document.getElementById("verseText").textContent = q.v;
+  document.getElementById("verseTafsir").textContent = "التفسير المبسّط: " + q.t;
+  document.getElementById("verseRef").textContent = q.r;
+
+  const h = HADITH[idx];
+  document.getElementById("hadithText").textContent = h.h;
+  document.getElementById("hadithSource").textContent = h.s;
+
+  document.getElementById("hasanahText").textContent = HASANAH[idx];
+  document.getElementById("hikmahText").textContent = HIKMAH[idx];
+
+  document.getElementById("khatmIntro").textContent =
+    "الهدف اليوم: جزء واحد موزع على الصلوات ليسهل الالتزام.";
+
+  // تحميل حالة المتابعة
+  const checks = loadChecks(day);
+
+  // بناء قائمة الختم
+  const khatmList = document.getElementById("khatmList");
+  khatmList.innerHTML = "";
+  KHATM_SPLIT.forEach((txt, i)=>{
+    const id = `khatm_${i}`;
+    const wrap = document.createElement("label");
+    wrap.className = "item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!checks[id];
+    cb.addEventListener("change", ()=>{
+      checks[id] = cb.checked;
+      saveChecks(day, checks);
+    });
+    const sp = document.createElement("span");
+    sp.textContent = txt;
+    wrap.appendChild(cb);
+    wrap.appendChild(sp);
+    khatmList.appendChild(wrap);
+  });
+
+  // بناء قائمة الصلوات
+  const prayerList = document.getElementById("prayerList");
+  prayerList.innerHTML = "";
+  PRAYERS.forEach((p, i)=>{
+    const id = `pray_${i}`;
+    const wrap = document.createElement("label");
+    wrap.className = "item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!checks[id];
+    cb.addEventListener("change", ()=>{
+      checks[id] = cb.checked;
+      saveChecks(day, checks);
+    });
+    const sp = document.createElement("span");
+    sp.textContent = p;
+    wrap.appendChild(cb);
+    wrap.appendChild(sp);
+    prayerList.appendChild(wrap);
+  });
+}
+
+/* ========= أزرار التحكم ========= */
+let currentDay = getDay();
+render(currentDay);
+
+document.getElementById("incDay").addEventListener("click", ()=>{
+  currentDay = clampDay(currentDay + 1);
+  setManualDay(currentDay);
+  render(currentDay);
+});
+
+document.getElementById("decDay").addEventListener("click", ()=>{
+  currentDay = clampDay(currentDay - 1);
+  setManualDay(currentDay);
+  render(currentDay);
+});
+
+document.getElementById("todayAuto").addEventListener("click", ()=>{
+  setAutoMode();
+  currentDay = getDay();
+  render(currentDay);
+});
+
+document.getElementById("resetChecks").addEventListener("click", ()=>{
+  localStorage.removeItem(keyForDay(currentDay));
+  render(currentDay);
+});
+
+/* تحديث تلقائي لو تغير اليوم (وضع تلقائي) */
+setInterval(()=>{
+  const isAuto = localStorage.getItem(AUTO_KEY);
+  if(isAuto === null || isAuto === "1"){
+    const d = getDay();
+    if(d !== currentDay){
+      currentDay = d;
+      render(currentDay);
+    }
+  }
+}, 20000);
+</script>
+
+</body>
+</html>
